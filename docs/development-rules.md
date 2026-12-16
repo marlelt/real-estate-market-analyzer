@@ -1,6 +1,16 @@
 ## Git / 開発運用ルール
 
-本プロジェクトでは、履歴の可読性と保守性を高めるために、コミットメッセージとコミット粒度のルールを以下のように定める。
+Issue 開始からマージ後の確認までは [共通 workflow.md](https://github.com/marlelt/ai-development-common/blob/main/workflow.md) に従う。
+共通ルールの取得方法は [AGENTS.md](../AGENTS.md) を参照する。本書では、このプロジェクトの Git 運用とコミット規則を定める。
+
+## Issue からマージまで
+
+1. Issue ごとに最新の `main` から作業内容が分かる feature branch を作成する（共通第5・6節）。
+2. 変更に応じたテスト・確認を行う。コミットと push の前には共通第12.1節の確認・報告・承認手順に従う。
+3. [PR テンプレート](../.github/pull_request_template.md) を使い、`main` 向けの Pull Request に関連 Issue と確認結果を記載する。現在の [CI](../.github/workflows/ci.yml) は `main` への push 時に実行されるため、PR 作成時の自動実行を前提にしない。
+4. 人間が Files changed とセルフレビューを確認し、マージを最終判断する。Squash and Merge を使い、マージ後は Issue の完了とブランチの整理を確認する（共通第18〜21節）。
+
+以下のコミット規則は feature branch 上の個々のコミットにも適用する。
 
 ---
 
